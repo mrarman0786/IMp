@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Us | Forever & Always</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Luxury Palette adapted for Pink Theme */
+            --nude-beige: #FFF0F5; /* Lavender Blush - Light Pink */
+            --warm-blush: #FFE4E1; /* Misty Rose */
+            --soft-gold: #D4AF37;
+            --ivory: #FFFFF0;
+            --charcoal: #2A2A2A;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --text-dark: #4a3b3b;
+            --text-light: #f9f9f9;
+            --dark-romantic: #2a0a10;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* Full Light Pink Gradient Background */
+            background: linear-gradient(135deg, #fff0f5 0%, #ffd1dc 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        .script-font {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+        }
+
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Utilities --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gold-text {
+            color: var(--soft-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.4s ease-out, transform 1.4s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* --- Audio Control --- */
+        .music-control {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--soft-gold);
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            color: var(--charcoal);
+            font-size: 0.85rem;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .music-control:hover {
+            background: var(--soft-gold);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* --- Section 1: Cinematic Opening --- */
+        #hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            /* Pink Tinted Overlay */
+            background: radial-gradient(circle, rgba(255, 192, 203, 0.4) 0%, rgba(100, 20, 40, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            color: var(--ivory);
+        }
+
+        .hero-content { z-index: 2; padding: 0 20px; max-width: 800px; }
+        .typing-text { font-size: 3rem; min-height: 4rem; margin-bottom: 1.5rem; text-shadow: 0 4px 15px rgba(0,0,0,0.5); line-height: 1.2; }
+        .subheading { font-size: 1.3rem; margin-bottom: 4rem; font-weight: 300; letter-spacing: 1px; opacity: 0; animation: fadeUp 1.5s ease forwards 3.5s; }
+        .btn-enter {
+            padding: 18px 50px; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase;
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.6);
+            color: var(--ivory); cursor: pointer; transition: all 0.5s ease; font-family: 'Montserrat', sans-serif;
+            position: relative; overflow: hidden; opacity: 0; animation: fadeUp 1.5s ease forwards 4.5s;
+        }
+        .btn-enter:hover { background: var(--ivory); color: var(--dark-romantic); box-shadow: 0 0 30px rgba(255, 255, 240, 0.6); border-color: var(--ivory); }
+
+        /* --- Floating Particles --- */
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .particle { position: absolute; background: rgba(255, 105, 180, 0.5); border-radius: 50%; animation: floatUp linear infinite; box-shadow: 0 0 10px rgba(255,182,193,0.8); }
+
+        /* --- Section 2: The Honest Confession --- */
+        #confession { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 100px 20px; }
+        .glass-card {
+            background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border); padding: 60px 40px; max-width: 750px; border-radius: 4px;
+            box-shadow: 0 25px 60px rgba(255, 105, 180, 0.1); text-align: center; position: relative; z-index: 2;
+            border-top: 3px solid var(--soft-gold); border-bottom: 3px solid var(--soft-gold);
+        }
+        .glass-card h2 { font-size: 2.8rem; margin-bottom: 40px; color: var(--charcoal); }
+        .glass-card p { font-size: 1.2rem; margin-bottom: 25px; color: var(--text-dark); }
+
+        /* --- Section 3: The Little Things --- */
+        #little-things { padding: 100px 20px; position: relative; overflow: hidden; background: rgba(255,255,255,0.3); backdrop-filter: blur(5px); }
+        .bg-emoji { position: absolute; font-size: 4rem; opacity: 0.15; animation: emojiFloat 10s infinite ease-in-out; z-index: 0; pointer-events: none; filter: blur(1px); }
+        .things-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; }
+        .thing-card { background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid rgba(255,255,255,0.8); }
+        .thing-card:hover { transform: translateY(-10px) scale(1.02); border-color: var(--warm-blush); }
+        .emoji-icon { font-size: 3.5rem; display: block; margin-bottom: 15px; transition: transform 0.5s ease; }
+        .thing-card:hover .emoji-icon { transform: scale(1.2) rotate(10deg); }
+        .thing-card h3 { font-family: 'Playfair Display', serif; margin-bottom: 10px; color: var(--charcoal); }
+
+        /* --- Section 4: Our Timeline --- */
+        #timeline { padding: 100px 20px; background: rgba(255,255,255,0.5); position: relative; }
+        .timeline-container { max-width: 800px; margin: 0 auto; position: relative; }
+        .timeline-container::before { content: ''; position: absolute; left: 50%; width: 2px; height: 100%; background: #ffccd5; transform: translateX(-50%); }
+        .timeline-item { margin-bottom: 50px; position: relative; width: 50%; padding: 0 40px; }
+        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; text-align: left; }
+        .timeline-dot { position: absolute; width: 20px; height: 20px; background: var(--soft-gold); border-radius: 50%; top: 0; box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2); }
+        .timeline-item:nth-child(odd) .timeline-dot { right: -10px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -10px; }
+        .timeline-date { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: #d68c97; margin-bottom: 10px; display: block; }
+
+        /* --- Section 5: Humor --- */
+        #humor { padding: 100px 20px; background: rgba(255, 255, 255, 0.6); text-align: center; }
+        .humor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .humor-card { background: #fff; padding: 30px; border-radius: 15px 15px 15px 0; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: transform 0.3s ease; border: 1px dashed #ffccd5; transform: rotate(-2deg); }
+        .humor-card:hover { transform: scale(1.05) rotate(0deg); z-index: 10; }
+        .humor-card h3 { font-family: 'Playfair Display', serif; color: var(--soft-gold); margin-bottom: 15px; font-size: 1.4rem; }
+        .humor-card p { font-size: 1rem; color: #555; font-style: italic; }
+
+        /* --- Section 6: Promises --- */
+        #promises {
+            padding: 120px 20px;
+            background: linear-gradient(to bottom, rgba(80, 10, 30, 0.9), rgba(40, 5, 15, 0.95)), 
+                        url('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1920&auto=format&fit=crop') center/cover fixed;
+            color: white; text-align: center;
+        }
+        .promise-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; max-width: 1100px; margin: 60px auto 0; }
+        .promise-card {
+            flex: 1 1 300px; background: rgba(60, 10, 30, 0.6); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1); padding: 40px 30px; border-radius: 2px; transition: all 0.4s ease;
+        }
+        .promise-card:hover { background: rgba(80, 20, 40, 0.8); border-color: var(--soft-gold); transform: translateY(-10px); }
+        .promise-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+        .promise-card h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--ivory); font-family: 'Great Vibes'; }
+        .promise-card p { font-size: 1.1rem; opacity: 0.8; line-height: 1.6; }
+
+        /* --- Section: Time Counter --- */
+        #time-counter {
+            padding: 100px 20px;
+            background: rgba(255,255,255,0.4);
+            text-align: center;
+            position: relative;
+        }
+        .counter-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .counter-box {
+            background: white;
+            padding: 30px;
+            min-width: 150px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+            border: 1px solid #ffb7c5;
+        }
+        .counter-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: #d6336c;
+            display: block;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .counter-label {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* --- Section: Secret Notes (Accordion) --- */
+        #secret-notes {
+            padding: 100px 20px;
+            background: rgba(255,255,255,0.5);
+        }
+        .notes-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .note-item {
+            border-bottom: 1px solid #ffccd5;
+            margin-bottom: 10px;
+            background: rgba(255,255,255,0.8);
+        }
+        .note-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+        .note-header:hover {
+            color: #d6336c;
+        }
+        .note-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+        }
+        .note-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .note-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background: #fff0f5;
+            padding: 0 20px;
+            color: #666;
+            font-style: italic;
+        }
+        .note-item.active .note-icon {
+            transform: rotate(45deg);
+        }
+        .note-item.active .note-content {
+            padding: 20px;
+            max-height: 200px;
+        }
+
+        /* --- Section: Bucket List --- */
+        #bucket-list {
+            padding: 100px 20px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(255,240,245,0.8));
+            text-align: center;
+        }
+        .bucket-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 50px auto 0;
+        }
+        .bucket-card {
+            background: rgba(255,255,255,0.8);
+            padding: 40px 20px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+        .bucket-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--soft-gold);
+            transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+        }
+        .bucket-card:hover::before {
+            transform: scaleX(1);
+        }
+        .bucket-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.2);
+        }
+        .bucket-icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+        .bucket-card h3 { margin-bottom: 10px; color: var(--charcoal); }
+
+        /* --- Section 7: Future (Stars) --- */
+        #future { min-height: 100vh; background-color: var(--dark-romantic); color: var(--text-light); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 20px; position: relative; overflow: hidden; }
+        #star-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .future-content { z-index: 2; max-width: 800px; }
+        .future-content h2 { font-size: 3rem; margin-bottom: 30px; line-height: 1.3; }
+        .future-content p { font-size: 1.3rem; opacity: 0.8; margin-bottom: 20px; }
+
+        /* --- Section 8: Final --- */
+        #final { min-height: 100vh; background: #fff0f5; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px; }
+        .final-text { font-size: 3.5rem; line-height: 1.3; color: var(--charcoal); margin-bottom: 40px; font-weight: 300; }
+        .final-sub { font-size: 1.5rem; color: var(--text-dark); margin-bottom: 50px; font-family: 'Cormorant Garamond', serif; }
+        .btn-final {
+            background: var(--charcoal); color: var(--ivory); padding: 18px 50px;
+            font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.4s ease;
+        }
+        .btn-final:hover { background: var(--soft-gold); transform: scale(1.05); box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3); }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 240, 245, 0.98);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.8s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            text-align: center; max-width: 600px; padding: 20px;
+            transform: translateY(20px); transition: transform 0.8s ease;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .modal-text { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--charcoal); margin-bottom: 30px; line-height: 1.2; }
+        .fade-out { animation: fadeOut 4s ease forwards; animation-delay: 5s; pointer-events: none; }
+
+        /* --- Animations --- */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 0.6; } 100% { transform: translateY(-10vh) scale(1); opacity: 0; } }
+        @keyframes fadeOut { to { opacity: 0; filter: blur(15px); } }
+        @keyframes emojiFloat { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .typing-text { font-size: 2rem; }
+            .final-text { font-size: 2.2rem; }
+            .timeline-container::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 20px; text-align: left !important; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-dot { left: 10px !important; right: auto !important; }
+            .bg-emoji { font-size: 2.5rem; }
+            .counter-number { font-size: 2.5rem; }
+            .counter-box { min-width: 100px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_5b37365719.mp3?filename=romantic-piano-111666.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle -->
+    <button class="music-control" id="musicToggle">
+        <span id="musicIcon">🔇</span> Sound
+    </button>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Section 1: Opening -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="script-font typing-text" id="typewriter"></h1>
+            <p class="subheading">Some feelings are too big for just a text message...</p>
+            <button class="btn-enter" id="enterBtn">Enter My World</button>
+        </div>
+    </section>
+
+    <main>
+        
+        <!-- Section 2: The Honest Confession -->
+        <section id="confession">
+            <div class="glass-card fade-in-section">
+                <h2 class="script-font">The Honest Truth</h2>
+                <p>Maybe you say everything is fine.</p>
+                <p>But my heart feels the distance.</p>
+                <p>I don’t blame you. I don’t question you.</p>
+                <p>I just miss the softness we had.</p>
+                <br>
+                <p>If I ever loved you too loudly,<br>
+                If I ever asked for your time too much,<br>
+                It was never pressure…</p>
+                <p class="gold-text" style="font-weight: 500; margin-top: 20px;">
+                    It was fear of losing something beautiful.
+                </p>
+                <br>
+                <p style="font-size: 1.3rem; font-style: italic; color: #444;">
+                    You are not just someone I talk to.<br>
+                    You are someone I feel.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 3: The Little Things -->
+        <section id="little-things">
+            <div class="bg-emoji" style="top: 10%; left: 10%;">👫</div>
+            <div class="bg-emoji" style="top: 20%; right: 15%; animation-delay: 2s;">💑</div>
+            <div class="bg-emoji" style="bottom: 15%; left: 20%; animation-delay: 4s;">🦋</div>
+            <div class="bg-emoji" style="bottom: 30%; right: 10%; animation-delay: 1s;">💌</div>
+            <div class="bg-emoji" style="top: 50%; left: 5%; animation-delay: 3s;">🌹</div>
+
+            <div class="container fade-in-section">
+                <h2 class="script-font" style="font-size: 3.5rem; margin-bottom: 50px; text-align: center; color: var(--charcoal);">The Little Things I Love</h2>
+                
+                <div class="things-grid">
+                    <div class="thing-card">
+                        <span class="emoji-icon">🤝</span>
+                        <h3>Our Silly Walks</h3>
+                        <p>I love holding your hand even when our hands get sweaty. It reminds me we are a team.</p>
+                    </div>
+                    <div class="thing-card">
+                        <span class="emoji-icon">🍜</span>
+                        <h3>Late Night Snacks</h3>
+                        <p>The way your eyes light up when you see good food. It's the cutest thing ever.</p>
+                    </div>
+                    <div class="thing-card">
+                        <span class="emoji-icon">😴</span>
+                        <h3>Peaceful Sleep</h3>
+                        <p>Watching you sleep and knowing you're safe. That is my favorite view.</p>
+                    </div>
+                    <div class="thing-card">
+                        <span class="emoji-icon">🎧</span>
+                        <h3>Shared Playlists</h3>
+                        <p>Every song that reminds me of you instantly becomes my favorite.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Our Timeline -->
+        <section id="timeline">
+            <div class="container fade-in-section">
+                <h2 class="script-font" style="font-size: 3rem; margin-bottom: 80px; text-align: center; color: var(--charcoal);">Our Story So Far</h2>
+                
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">The Beginning</span>
+                            <h3>The Day We Met</h3>
+                            <p>I didn't know it then, but my life was about to change forever.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">First Spark</span>
+                            <h3>Our First Video Call</h3>
+                            <p>Nervous smiles, your cute face, and the realization that I never wanted the time to end.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">The Moment</span>
+                            <h3>When I Knew</h3>
+                            <p>It wasn't a grand gesture. It was a quiet Tuesday, and I just knew... you are the one.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Forever</span>
+                            <h3>Today & Tomorrow</h3>
+                            <p>We are writing this story together, one day at a time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Humor -->
+        <section id="humor">
+            <div class="container fade-in-section">
+                <h2 class="script-font" style="font-size: 3rem; margin-bottom: 10px;">The Fine Print</h2>
+                <p style="margin-bottom: 50px; color: #666;">Because I want to make you smile, too.</p>
+                
+                <div class="humor-grid">
+                    <div class="humor-card">
+                        <h3>01. The Spider Rule</h3>
+                        <p>"I promise to always kill the spiders. Even the big ones. Even if I scream a little while doing it."</p>
+                    </div>
+                    <div class="humor-card">
+                        <h3>02. The Food Pact</h3>
+                        <p>"I promise to let you have the last fry. Okay, maybe half of it. But it's a start."</p>
+                    </div>
+                    <div class="humor-card">
+                        <h3>03. The Navigator</h3>
+                        <p>"I promise that when we get lost, I will never admit I was wrong. I'll just say we are 'scenic route' exploring."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Promises -->
+        <section id="promises">
+            <div class="container fade-in-section">
+                <h2 class="script-font" style="font-size: 3.5rem; margin-bottom: 20px; color: var(--ivory);">Vows for Our Tomorrow</h2>
+                <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem; opacity: 0.9;">
+                    I don't just see us today. I see us in every chapter that follows.
+                </p>
+
+                <div class="promise-container">
+                    <div class="promise-card">
+                        <span class="promise-icon">💍</span>
+                        <h3>Walking Down the Aisle</h3>
+                        <p>I promise that one day, I want to be the man waiting at the end of that aisle. Not just for a wedding, but for a lifetime of lazy Sundays.</p>
+                    </div>
+                    <div class="promise-card">
+                        <span class="promise-icon">👶</span>
+                        <h3>Our Future Little Chaos</h3>
+                        <p>I dream of the day we hold our tiny version of us. I promise to change the diapers at 3 AM so you can sleep.</p>
+                    </div>
+                    <div class="promise-card">
+                        <span class="promise-icon">🦋</span>
+                        <h3>Eternal Teamwork</h3>
+                        <p>We are a team. Whether we are rich or struggling, traveling or stuck in traffic—I promise to choose you. Again and again.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Counting Every Moment -->
+        <section id="time-counter">
+            <div class="container fade-in-section">
+                <h2 class="script-font" style="font-size: 3rem; color: var(--charcoal);">Counting Every Moment</h2>
+                <p>Until August 26, 2025...</p>
+                
+                <div class="counter-wrapper">
+                    <div class="counter-box">
+                        <span class="counter-number" id="days">0</span>
+                        <span class="counter-label">Days</span>
+                    </div>
+                    <div class="counter-box">
+                        <span class="counter-number" id="hours">0</span>
+                        <span class="counter-label">Hours</span>
+                    </div>
+                    <div class="counter-box">
+                        <span class="counter-number" id="minutes">0</span>
+                        <span class="counter-label">Minutes</span>
+                    </div>
+                    <div class="counter-box">
+                        <span class="counter-number" id="seconds">0</span>
+                        <span class="counter-label">Seconds</span>
+                    </div>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.7;">(And counting...)</p>
+            </div>
+        </section>
+
+        <!-- Section 8: Notes I Kept Hidden -->
+        <section id="secret-notes">
+            <div class="container fade-in-section">
+                <h2 class="script-font" style="font-size: 3rem; margin-bottom: 50px; text-align: center; color: var(--charcoal);">Notes I Kept Hidden</h2>
+                
+                <div class="notes-container">
+                    <div class="note-item">
+                        <div class="note-header">
+                            <span class="note-title">Why I get jealous sometimes</span>
+                            <span class="note-icon">+</span>
+                        </div>
+                        <div class="note-content">
+                            It's not because I don't trust you. It's because I know how amazing you are, and I'm terrified that someone else will see it too and try to take you away from me. You are my greatest treasure.
+                        </div>
+                    </div>
+                    <div class="note-item">
+                        <div class="note-header">
+                            <span class="note-title">When you aren't looking</span>
+                            <span class="note-icon">+</span>
+                        </div>
+                        <div class="note-content">
+                            I catch myself staring at you when you're focused on something else. Whether you're reading, working, or just zoning out—you look so peaceful. I silently thank the universe for bringing you to me in those moments.
+                        </div>
+                    </div>
+                    <div class="note-item">
+                        <div class="note-header">
+                            <span class="note-title">The sound of your voice</span>
+                            <span class="note-icon">+</span>
+                        </div>
+                        <div class="note-content">
+                            I don't care what we are talking about. Even if you're complaining about your day, I could listen to it forever. Your voice is the only sound that truly calms the chaos in my mind.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Our Bucket List -->
+        <section id="bucket-list">
+            <div class="container fade-in-section">
+                <h2 class="script-font" style="font-size: 3rem; margin-bottom: 20px; color: var(--charcoal);">Our Bucket List</h2>
+                <p>Dreams we are going to make reality.</p>
+
+                <div class="bucket-grid">
+                    <div class="bucket-card">
+                        <span class="bucket-icon">✈️</span>
+                        <h3>Santorini Sunset</h3>
+                        <p>Drinking wine by the blue domes, watching the sun go down, just you and me.</p>
+                    </div>
+                    <div class="bucket-card">
+                        <span class="bucket-icon">🏡</span>
+                        <h3>Building Our Home</h3>
+                        <p>A place filled with our mess, our laughter, and our memories. Not a house, but our sanctuary.</p>
+                    </div>
+                    <div class="bucket-card">
+                        <span class="bucket-icon">💃</span>
+                        <h3>Kitchen Dance</h3>
+                        <p>Slow dancing in the kitchen at 2 AM with no music playing, just the rhythm of our hearts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Future (Stars) -->
+        <section id="future">
+            <canvas id="star-canvas"></canvas>
+            <div class="future-content fade-in-section">
+                <h2 class="script-font">The Future I See</h2>
+                <p>I don’t need forever promises today.</p>
+                <p>I just want effort.</p>
+                <p>Honesty.</p>
+                <p>And us choosing each other.</p>
+                <br>
+                <p>Not because we’re scared to lose.</p>
+                <p>But because we genuinely want to stay.</p>
+            </div>
+        </section>
+
+        <!-- Section 11: Final -->
+        <section id="final">
+            <div class="fade-in-section">
+                <div class="final-text">
+                    I don’t want perfect love.<br>
+                    <span class="gold-text">I want real love.</span>
+                </div>
+                <p class="final-sub">And if there is even 1% space in your heart for us…<br>I’m still here.</p>
+                
+                <button class="btn-final" id="lastThingBtn">One Last Thing</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="finalModal">
+        <div class="modal-content">
+            <div class="modal-text">No matter what happens…</div>
+            <p style="font-size: 1.3rem; color: #555; font-family: 'Montserrat', sans-serif; line-height: 1.6;">
+                Thank you for being the best chapter of my life so far.<br>
+                I love you.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Audio & Interactions ---
+            const bgMusic = document.getElementById('bgMusic');
+            const musicToggle = document.getElementById('musicToggle');
+            const musicIcon = document.getElementById('musicIcon');
+            const enterBtn = document.getElementById('enterBtn');
+            let isMuted = true;
+
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            function playChime() {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime); 
+                oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1); 
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 1.5);
+            }
+
+            // Typing Effect
+            const textToType = "Some feelings are too deep for normal words…";
+            const typeWriterElement = document.getElementById('typewriter');
+            let typeIndex = 0;
+
+            function typeWriter() {
+                if (typeIndex < textToType.length) {
+                    typeWriterElement.innerHTML += textToType.charAt(typeIndex);
+                    typeIndex++;
+                    setTimeout(typeWriter, 70);
+                }
+            }
+            setTimeout(typeWriter, 500);
+
+            // Enter Button
+            enterBtn.addEventListener('click', () => {
+                playChime();
+                bgMusic.volume = 0.4;
+                bgMusic.play().then(() => {
+                    isMuted = false;
+                    musicIcon.textContent = '🔊';
+                }).catch(e => { musicIcon.textContent = '🔇'; });
+                document.getElementById('confession').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Music Toggle
+            musicToggle.addEventListener('click', () => {
+                if (isMuted) {
+                    bgMusic.play();
+                    musicIcon.textContent = '🔊';
+                    isMuted = false;
+                } else {
+                    bgMusic.pause();
+                    musicIcon.textContent = '🔇';
+                    isMuted = true;
+                }
+            });
+
+            // --- Scroll Animation ---
+            const observerOptions = { threshold: 0.15 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Floating Particles ---
+            const particleContainer = document.getElementById('particles');
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                const size = Math.random() * 6 + 2;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                p.style.animationDelay = `${Math.random() * 5}s`;
+                particleContainer.appendChild(p);
+            }
+
+            // --- Time Counter Logic ---
+            // SET YOUR TARGET DATE HERE (YYYY-MM-DD)
+            const targetDate = new Date("2025-08-26"); 
+
+            function updateCounter() {
+                const now = new Date();
+                // Calculate difference from NOW to TARGET (Countdown)
+                let diff = targetDate - now;
+
+                // If the date has passed, this will be negative.
+                // We will take absolute value just to show numbers, 
+                // or you could change logic to "Days Since".
+                // For now, assuming it's a countdown:
+                
+                if (diff < 0) {
+                    diff = diff * -1; // Make positive if passed
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('days').innerText = days;
+                document.getElementById('hours').innerText = hours;
+                document.getElementById('minutes').innerText = minutes;
+                document.getElementById('seconds').innerText = seconds;
+            }
+            setInterval(updateCounter, 1000);
+            updateCounter(); // Initial call
+
+            // --- Accordion Logic ---
+            const accordions = document.querySelectorAll('.note-header');
+            accordions.forEach(acc => {
+                acc.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    item.classList.toggle('active');
+                });
+            });
+
+            // --- Starry Night Canvas ---
+            const canvas = document.getElementById('star-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let stars = [];
+            let shootingStar = null;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = document.getElementById('future').offsetHeight;
+            }
+
+            class Star {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 1.5;
+                    this.opacity = Math.random();
+                    this.speed = Math.random() * 0.05;
+                    this.direction = Math.random() > 0.5 ? 1 : -1;
+                }
+                update() {
+                    this.opacity += this.speed * this.direction;
+                    if (this.opacity > 1 || this.opacity < 0.2) this.direction *= -1;
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function initStars() {
+                stars = [];
+                for (let i = 0; i < 100; i++) stars.push(new Star());
+            }
+
+            function animateStars() {
+                ctx.clearRect(0, 0, width, height);
+                stars.forEach(star => { star.update(); star.draw(); });
+
+                if (!shootingStar && Math.random() < 0.01) {
+                    shootingStar = {
+                        x: Math.random() * width,
+                        y: 0,
+                        len: Math.random() * 80 + 10,
+                        speed: Math.random() * 10 + 6,
+                        angle: Math.PI / 4
+                    };
+                }
+
+                if (shootingStar) {
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(shootingStar.x, shootingStar.y);
+                    ctx.lineTo(shootingStar.x - shootingStar.len * Math.cos(shootingStar.angle), shootingStar.y - shootingStar.len * Math.sin(shootingStar.angle));
+                    ctx.stroke();
+                    shootingStar.x += shootingStar.speed * Math.cos(shootingStar.angle);
+                    shootingStar.y += shootingStar.speed * Math.sin(shootingStar.angle);
+                    if (shootingStar.y > height || shootingStar.x > width) shootingStar = null;
+                }
+                requestAnimationFrame(animateStars);
+            }
+
+            window.addEventListener('resize', () => { resize(); initStars(); });
+            resize();
+            initStars();
+            animateStars();
+
+            // --- Final Button & Modal ---
+            const lastThingBtn = document.getElementById('lastThingBtn');
+            const modal = document.getElementById('finalModal');
+            const modalContent = document.querySelector('.modal-content');
+
+            lastThingBtn.addEventListener('click', () => {
+                playChime();
+                modal.classList.add('active');
+                modalContent.classList.add('fade-out');
+            });
+        });
+    </script>
+</body>
+</html>
